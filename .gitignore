@@ -1,0 +1,60 @@
+# Unity generated files
+wechatlogin/Library/
+wechatlogin/Temp/
+wechatlogin/Obj/
+wechatlogin/Build/
+wechatlogin/Builds/
+wechatlogin/Logs/
+wechatlogin/obj/
+wechatlogin/Pack/
+
+# Unity package manager
+wechatlogin/[Uu]nityPackageManager/
+
+# Unity Addressables
+wechatlogin/[Aa]ddressable[Aa]ssets[Dd]ata/*/*.bin*
+
+# Unity Visual Studio cache directory
+.vs/
+
+# Gradle build files
+.gradle/
+app/build/
+build/
+local.properties
+
+# Android build outputs
+build-outputs/
+*.apk
+*.aab
+*.aar
+
+# Keystore files (should not be committed for security)
+*.keystore
+*.jks
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# IDE
+*.csproj
+*.sln
+*.suo
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+
+# User-specific files
+wechatlogin/UserSettings/

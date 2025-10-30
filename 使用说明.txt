@@ -1,0 +1,245 @@
+========================================
+  微信登录AAR构建脚本使用说明
+========================================
+
+📁 文件位置：
+  将 BUILD_AND_DEPLOY.bat 放在项目根目录
+  （与 gradlew.bat 同级）
+
+========================================
+  已自动创建的必需文件
+========================================
+
+✅ gradlew.bat                - Gradle包装器脚本
+✅ settings.gradle.kts        - Gradle项目设置
+✅ build.gradle.kts           - 项目级构建配置
+✅ gradle.properties          - Gradle属性配置
+✅ local.properties           - Android SDK路径配置
+
+这些文件已经为你自动创建好了！
+
+========================================
+  使用方法
+========================================
+
+1️⃣ 双击运行：
+   BUILD_AND_DEPLOY.bat
+
+2️⃣ 等待构建完成：
+   - 清理旧构建
+   - 构建AAR文件
+   - 自动打包到 build-outputs/aar/
+   - 自动复制到Unity项目（如果找到）
+
+3️⃣ 在Unity中：
+   - 打开Unity编辑器
+   - 按 Ctrl+R 刷新资源
+   - File > Build Settings > Build
+
+========================================
+  输出目录结构
+========================================
+
+C:\Users\RK\Desktop\unity\
+├── BUILD_AND_DEPLOY.bat     ← 双击运行此文件
+├── gradlew.bat              ← 自动创建
+├── settings.gradle.kts      ← 自动创建
+├── build.gradle.kts         ← 自动创建
+├── gradle.properties        ← 自动创建
+├── local.properties         ← 自动创建
+├── app/
+│   ├── build.gradle.kts
+│   └── src/
+└── build-outputs/           ← 构建后自动创建
+    └── aar/
+        ├── WeChatLogin.aar  ← 主文件
+        └── build-info.txt   ← 构建信息
+
+========================================
+  自动部署到Unity
+========================================
+
+脚本会自动查找Unity项目：
+
+位置1: C:\Users\RK\Desktop\unity\wechatlogin\
+位置2: C:\Users\RK\Desktop\wechatlogin\
+
+如果找到，AAR会自动复制到：
+  wechatlogin\Assets\Plugins\Android\libs\WeChatLogin.aar
+
+========================================
+  构建成功后的提示
+========================================
+
+✅ AAR Build:    SUCCESS
+✅ AAR Package:  SUCCESS (文件大小)
+✅ Unity Deploy: SUCCESS  ← 如果找到Unity项目
+
+或
+
+❌ Unity Deploy: MANUAL REQUIRED  ← 需要手动复制
+
+========================================
+  手动部署（如果自动失败）
+========================================
+
+如果脚本没找到Unity项目：
+
+1. 找到AAR文件：
+   C:\Users\RK\Desktop\unity\build-outputs\aar\WeChatLogin.aar
+
+2. 复制到Unity：
+   C:\Users\RK\Desktop\unity\wechatlogin\Assets\Plugins\Android\libs\
+
+3. 在Unity中按 Ctrl+R 刷新
+
+========================================
+  当前配置信息
+========================================
+
+包名:        com.Gulaba.DictApp
+微信AppID:   wx3dfd75ee813b91fa
+AppSecret:   6b0475345ea936eaae857cca13972a79
+
+Android SDK: D:\UnityHub\2022.3.20f1\Editor\Data\PlaybackEngines\AndroidPlayer\SDK
+JDK:         D:\UnityHub\2022.3.20f1\Editor\Data\PlaybackEngines\AndroidPlayer\OpenJDK
+
+========================================
+  构建后的下一步
+========================================
+
+1. ✅ AAR已构建
+2. ✅ AAR已复制到Unity
+3. ⏭️ 打开Unity编辑器
+4. ⏭️ 按 Ctrl+R 刷新资源
+5. ⏭️ 检查 Assets/Plugins/Android/libs/ 中的AAR
+6. ⏭️ 配置Keystore签名
+7. ⏭️ 构建APK
+8. ⏭️ 安装到手机测试
+
+========================================
+  配置Unity签名
+========================================
+
+在Unity中：
+  Edit > Project Settings > Player > Publishing Settings
+
+配置：
+  Custom Keystore: ✅ 勾选
+  Path: C:\Users\RK\Desktop\unity\wechatlogin.keystore
+  Password: wechat123456
+  Alias: wechatlogin
+  Password: wechat123456
+
+========================================
+  常见问题
+========================================
+
+❌ 错误："gradlew.bat not found"
+   ✅ 解决：已自动创建，重新运行即可
+
+❌ 错误："SDK location not found"
+   ✅ 解决：已自动创建 local.properties，重新运行即可
+
+❌ 错误："Unity project not found"
+   ✅ 解决：手动复制AAR到Unity项目
+
+❌ 构建失败
+   ✅ 解决：打开Android Studio先同步Gradle
+
+========================================
+  版本管理
+========================================
+
+每次构建会创建带时间戳的备份：
+  WeChatLogin_YYYYMMDD_HHMM.aar
+
+这样可以追踪历史版本，需要时可以回滚。
+
+========================================
+  构建信息文件
+========================================
+
+每次构建后查看 build-info.txt 了解：
+  - 构建时间
+  - 文件大小
+  - 输出位置
+  - 下一步操作
+
+========================================
+  完整工作流程
+========================================
+
+第一次使用：
+  1. 双击 BUILD_AND_DEPLOY.bat
+  2. 等待自动构建和部署
+  3. 打开Unity，按Ctrl+R刷新
+  4. 配置签名
+  5. 构建APK
+  6. 测试
+
+后续修改代码后：
+  1. 双击 BUILD_AND_DEPLOY.bat
+  2. 等待完成
+  3. 在Unity中按Ctrl+R
+  4. 重新构建APK
+  5. 测试
+
+========================================
+  测试微信登录
+========================================
+
+构建APK后：
+  1. 安装APK到手机
+  2. 打开应用
+  3. 查看wxname区域显示的日志
+  4. 点击登录按钮
+  5. 观察日志输出
+
+如果看到签名错误：
+  1. 下载微信签名工具APK
+  2. 安装到同一部手机
+  3. 输入包名：com.Gulaba.DictApp
+  4. 读取签名
+  5. 上传到微信开放平台
+  6. 等待审核通过
+
+========================================
+  重要提醒
+========================================
+
+⚠️ 构建前确保：
+   - Android Studio项目无错误
+   - Java/JDK已正确配置
+   - Unity项目结构正确
+
+⚠️ 构建后确保：
+   - 在Unity中刷新资源
+   - 检查AAR文件已识别
+   - 配置正确的签名
+
+⚠️ 测试前确保：
+   - 手机已安装微信客户端
+   - 包名与微信后台一致
+   - 签名已上传并审核通过
+
+========================================
+  技术支持
+========================================
+
+遇到问题：
+  1. 查看构建日志输出
+  2. 检查 build-info.txt
+  3. 查看Unity Console错误
+  4. 检查手机上的应用日志（wxname区域）
+
+所有日志都会实时显示在手机屏幕上！
+
+========================================
+  结束
+========================================
+
+现在可以双击 BUILD_AND_DEPLOY.bat 开始构建！
+
+祝你构建成功！🎉
+
